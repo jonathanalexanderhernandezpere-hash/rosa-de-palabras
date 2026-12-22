@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#071b1a">
+    <meta
+      name="description"
+      content="Una rosa interactiva hecha de palabras de amor en distintos idiomas."
+    >
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>Rosa de palabras — Un jardín para ti</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Georgia, "Times New Roman", serif;
+        color: #fff5e9;
+        background: #071b1a;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --ink: #fff5e9;
+        --muted: #b8c8b9;
+        --gold: #e8c98f;
+        --line: #ffffff24;
+        --panel: #102723d9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 72% 34%, #1d4b3a88 0, transparent 42rem),
+          radial-gradient(ellipse at 8% 88%, #6e3a3e3b 0, transparent 35rem),
+          #071b1a;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1120px, 100%);
+        min-height: 100vh;
+        min-height: 100svh;
+        margin-inline: auto;
+        padding: max(28px, env(safe-area-inset-top)) 28px max(22px, env(safe-area-inset-bottom));
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topline {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gold);
+        font: 600 11px/1.4 system-ui, sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .topline::before {
+        width: 26px;
+        height: 1px;
+        content: "";
+        background: var(--gold);
+      }
+
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+        align-items: center;
+        gap: clamp(28px, 7vw, 88px);
+        padding-block: 22px;
+      }
+
+      .intro {
+        max-width: 430px;
+        padding-block: 28px;
+      }
+
+      h1 {
+        max-width: 8ch;
+        margin: 20px 0 16px;
+        font-size: clamp(3.1rem, 7vw, 5.7rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+      }
+
+      h1 em {
+        color: #f2b9a9;
+        font-weight: 400;
+      }
+
+      .lede {
+        max-width: 34ch;
+        margin: 0;
+        color: var(--muted);
+        font: 400 16px/1.7 system-ui, sans-serif;
+      }
+
+      .quote {
+        min-height: 95px;
+        margin: 34px 0 23px;
+        padding-left: 18px;
+        border-left: 1px solid var(--gold);
+      }
+
+      .quote blockquote {
+        margin: 0 0 8px;
+        color: var(--ink);
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        line-height: 1.25;
+      }
+
+      .quote cite {
+        color: var(--gold);
+        font: normal 12px/1.5 system-ui, sans-serif;
+        letter-spacing: 0.08em;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .button {
+        min-height: 46px;
+        padding: 11px 17px;
+        border: 1px solid #e8c98f6b;
+        border-radius: 999px;
+        background: #e8c98f;
+        color: #14231d;
+        font: 600 13px/1.2 system-ui, sans-serif;
+        cursor: pointer;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: #f5dbac;
+      }
+
+      .button:focus-visible,
+      input:focus-visible,
+      .petal:focus-visible {
+        outline: 3px solid #fff5e9;
+        outline-offset: 4px;
+      }
+
+      .button.secondary {
+        border-color: var(--line);
+        background: transparent;
+        color: var(--ink);
+      }
+
+      .button.secondary:hover {
+        background: #ffffff12;
+      }
+
+      .art {
+        position: relative;
+        display: grid;
+        min-height: 490px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 240px 240px 28px 28px;
+        background:
+          radial-gradient(ellipse at 50% 43%, #31574172 0, #17382c33 41%, transparent 69%),
+          linear-gradient(160deg, #18352d 0%, #10251f 62%, #10221f 100%);
+        box-shadow: 0 28px 90px #00000030, inset 0 1px #ffffff0b;
+      }
+
+      .art::before,
+      .art::after {
+        position: absolute;
+        width: 1px;
+        height: 54px;
+        content: "";
+        background: linear-gradient(transparent, #e8c98f8c, transparent);
+      }
+
+      .art::before {
+        top: 18%;
+        left: 18%;
+      }
+
+      .art::after {
+        right: 16%;
+        bottom: 18%;
+      }
+
+      .art svg {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: min(100%, 510px);
+        height: auto;
+        overflow: visible;
+        touch-action: manipulation;
+      }
+
+      .petal {
+        cursor: pointer;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: filter 180ms ease, opacity 180ms ease;
+      }
+
+      .petal:hover,
+      .petal.is-selected {
+        filter: brightness(1.14) drop-shadow(0 0 7px #ffdfae88);
+      }
+
+      .petal-text {
+        fill: #472632;
+        font: 600 10px/1 system-ui, sans-serif;
+        letter-spacing: 0.15px;
+        pointer-events: none;
+        text-anchor: middle;
+      }
+
+      .stem-word {
+        fill: #d4dca7;
+        font: 600 8px/1 system-ui, sans-serif;
+        letter-spacing: 1px;
+        text-anchor: middle;
+      }
+
+      .leaf {
+        fill: #35694c;
+        stroke: #88a96a;
+        stroke-width: 1.4;
+      }
+
+      .rose-turn {
+        transform-box: view-box;
+        transform-origin: 0px -75px;
+        transition: transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      .petal-count {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 12px;
+        width: min(100%, 350px);
+        margin-top: 22px;
+        color: var(--muted);
+        font: 12px/1.4 system-ui, sans-serif;
+      }
+
+      .petal-count label {
+        white-space: nowrap;
+      }
+
+      .petal-count output {
+        min-width: 3ch;
+        color: var(--gold);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: #e8c98f;
+        cursor: pointer;
+      }
+
+      .hint {
+        margin: 16px 0 0;
+        color: #b8c8b9b8;
+        font: 12px/1.6 system-ui, sans-serif;
+      }
+
+      footer {
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: #b8c8b9a3;
+        font: 11px/1.5 system-ui, sans-serif;
+        letter-spacing: 0.04em;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+        }
+
+        main {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding-block: 18px 26px;
+        }
+
+        .intro {
+          max-width: 600px;
+          padding-block: 10px 0;
+        }
+
+        h1 {
+          max-width: 12ch;
+          margin-top: 14px;
+          font-size: clamp(3rem, 12vw, 4.6rem);
+        }
+
+        .lede {
+          max-width: 44ch;
+          font-size: 14px;
+        }
+
+        .quote {
+          min-height: 76px;
+          margin: 22px 0 17px;
+        }
+
+        .art {
+          min-height: 0;
+          border-radius: 190px 190px 24px 24px;
+        }
+
+        .art svg {
+          width: min(100%, 440px);
+        }
+
+        .petal-count {
+          margin-top: 18px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .page {
+          padding-top: max(18px, env(safe-area-inset-top));
+        }
+
+        .topline {
+          font-size: 10px;
+        }
+
+        .art {
+          margin-inline: -4px;
+        }
+
+        .button {
+          min-height: 44px;
+          padding-inline: 14px;
+          font-size: 12px;
+        }
+
+        .controls {
+          gap: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="topline">Un pequeño jardín de palabras</div>
+      <main>
+        <section class="intro" aria-labelledby="title">
+          <h1 id="title">Una rosa <em>para ti</em></h1>
+          <p class="lede">
+            Cada pétalo guarda un «te quiero». Toca la rosa para descubrir cómo
+            florece el amor en otros idiomas.
+          </p>
+
+          <div class="quote" aria-live="polite" aria-atomic="true">
+            <blockquote id="phrase">Te quiero</blockquote>
+            <cite id="language">ESPAÑOL · 1 DE 26</cite>
+          </div>
+
+          <div class="controls">
+            <button class="button" id="next-phrase" type="button">Descubrir otra frase</button>
+            <button class="button secondary" id="turn-rose" type="button">Girar la rosa</button>
+          </div>
+
+          <div class="petal-count">
+            <label for="petal-range">Pétalos</label>
+            <input
+              id="petal-range"
+              type="range"
+              min="9"
+              max="21"
+              step="3"
+              value="15"
+              aria-label="Cantidad de pétalos"
+            >
+            <output id="petal-value" for="petal-range">15</output>
+          </div>
+          <p class="hint">Pulsa un pétalo o usa los controles. Hecha para tocar, también con teclado.</p>
+        </section>
+
+        <div class="art">
+          <svg
+            id="rose"
+            viewBox="-220 -310 440 560"
+            role="group"
+            aria-label="Rosa formada por pétalos con frases de amor en 26 idiomas"
+          >
+            <defs>
+              <linearGradient id="petal-outer" x1="0" y1="0" x2="0.7" y2="1">
+                <stop offset="0" stop-color="#ffd4ae" />
+                <stop offset="1" stop-color="#d77b83" />
+              </linearGradient>
+              <linearGradient id="petal-middle" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0" stop-color="#ffd8bc" />
+                <stop offset="1" stop-color="#ed9a9c" />
+              </linearGradient>
+              <linearGradient id="petal-inner" x1="0" y1="0" x2="0.6" y2="1">
+                <stop offset="0" stop-color="#ffe2bd" />
+                <stop offset="1" stop-color="#eaa087" />
+              </linearGradient>
+              <linearGradient id="leaf-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6f9a62" />
+                <stop offset="1" stop-color="#264f42" />
+              </linearGradient>
+              <radialGradient id="heart-gradient">
+                <stop offset="0" stop-color="#ffe8b8" />
+                <stop offset="1" stop-color="#ce785e" />
+              </radialGradient>
+            </defs>
+            <path d="M0 -68 C-10 5 12 78 0 210" fill="none" stroke="#3b7654" stroke-linecap="round" stroke-width="10" />
+            <path d="M0 -68 C-10 5 12 78 0 210" fill="none" stroke="#8caa68" stroke-linecap="round" stroke-width="2" />
+            <path class="leaf" fill="url(#leaf-gradient)" d="M2 62 C48 25 91 43 105 79 C64 112 26 105 2 62Z" />
+            <path class="leaf" fill="url(#leaf-gradient)" d="M4 119 C-41 84 -81 101 -91 135 C-55 165 -16 159 4 119Z" />
+            <path id="leaf-line-a" d="M7 92 C44 70 72 69 94 77" fill="none" />
+            <path id="leaf-line-b" d="M1 142 C-35 121 -63 122 -82 132" fill="none" />
+            <text class="stem-word"><textPath href="#leaf-line-a">TE QUIERO · LOVE · AMOUR · AMOR</textPath></text>
+            <text class="stem-word"><textPath href="#leaf-line-b">AMORE · ALOHA · ROHAYHU</textPath></text>
+            <g id="bloom" class="rose-turn"></g>
+            <circle cx="0" cy="-75" r="15" fill="url(#heart-gradient)" stroke="#ffdfb0" stroke-width="1.5" />
+            <path d="M-5 -79 Q0 -86 5 -79" fill="none" stroke="#fff4d8" stroke-linecap="round" stroke-width="1.5" />
+          </svg>
+        </div>
+      </main>
+      <footer>26 idiomas · una misma manera de decirlo</footer>
+    </div>
+    <script>
+      const phrases = [
+        ["Te quiero", "Español"],
+        ["I love you", "Inglés"],
+        ["Je t’aime", "Francés"],
+        ["Ti amo", "Italiano"],
+        ["Ich liebe dich", "Alemán"],
+        ["Eu te amo", "Portugués"],
+        ["T’estimo", "Catalán"],
+        ["Maite zaitut", "Euskera"],
+        ["Quérote", "Gallego"],
+        ["愛してる", "Japonés"],
+        ["我爱你", "Chino"],
+        ["사랑해", "Coreano"],
+        ["Я тебя люблю", "Ruso"],
+        ["Σ’ αγαπώ", "Griego"],
+        ["أحبك", "Árabe"],
+        ["אני אוהב אותך", "Hebreo"],
+        ["मैं तुमसे प्यार करता हूँ", "Hindi"],
+        ["Seni seviyorum", "Turco"],
+        ["Jeg elsker dig", "Danés"],
+        ["Kocham cię", "Polaco"],
+        ["Nakupenda", "Suajili"],
+        ["Aloha wau iā ʻoe", "Hawaiano"],
+        ["Rohayhu", "Guaraní"],
+        ["Kuyayki", "Quechua"],
+        ["Ik hou van jou", "Neerlandés"],
+        ["Mahal kita", "Tagalo"],
+      ];
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const bloom = document.querySelector("#bloom");
+      const rose = document.querySelector("#rose");
+      const slider = document.querySelector("#petal-range");
+      const countOutput = document.querySelector("#petal-value");
+      const phraseOutput = document.querySelector("#phrase");
+      const languageOutput = document.querySelector("#language");
+      let activePhrase = 0;
+      let selectedPetal = null;
+      let turn = 0;
+
+      function svgElement(tag, attributes = {}) {
+        const element = document.createElementNS(svgNS, tag);
+        for (const [name, value] of Object.entries(attributes)) {
+          element.setAttribute(name, value);
+        }
+        return element;
+      }
+
+      function makePetal(index, count, ring, position, ringCount) {
+        const petal = svgElement("g", {
+          class: "petal",
+          role: "button",
+          tabindex: "0",
+          "data-phrase": index % phrases.length,
+          "aria-label": `${phrases[index % phrases.length][0]}, ${phrases[index % phrases.length][1]}`,
+        });
+        const lengths = [180, 140, 96];
+        const widths = [70, 58, 45];
+        const length = lengths[ring];
+        const width = widths[ring];
+        const pathId = `petal-path-${count}-${index}`;
+        const angle = (360 / ringCount) * position + (ring % 2 ? 360 / (ringCount * 2) : 0);
+        const scale = 1 - ring * 0.035;
+        const shape = svgElement("path", {
+          d: `M0 7 C${-width} -8 ${-width * 0.78} ${-length * 0.72} 0 ${-length} C${width * 0.78} ${-length * 0.72} ${width} -8 0 7Z`,
+          fill: `url(#petal-${["outer", "middle", "inner"][ring]})`,
+          stroke: "#ffe1c5",
+          "stroke-opacity": "0.58",
+          "stroke-width": "1.2",
+        });
+        const textPath = svgElement("path", {
+          id: pathId,
+          d: `M0 -10 C-18 ${-length * 0.34} -15 ${-length * 0.72} 0 ${-length * 0.92}`,
+          fill: "none",
+        });
+        const text = svgElement("text", {
+          class: "petal-text",
+          "font-size": String(12 - ring),
+        });
+        const phrase = phrases[index % phrases.length][0];
+        const pathText = svgElement("textPath", {
+          href: `#${pathId}`,
+          startOffset: "50%",
+        });
+        pathText.textContent = phrase;
+        text.append(pathText);
+        petal.setAttribute("transform", `translate(0 -75) rotate(${angle}) scale(${scale})`);
+        petal.append(shape, textPath, text);
+        return petal;
+      }
+
+      function drawRose(count) {
+        bloom.replaceChildren();
+        const perRing = Math.ceil(count / 3);
+        for (let ring = 0; ring < 3; ring += 1) {
+          const layer = svgElement("g");
+          const start = ring * perRing;
+          const ringCount = Math.min(perRing, count - start);
+          for (let position = 0; position < ringCount; position += 1) {
+            layer.append(makePetal(start + position, count, ring, position, ringCount));
+          }
+          bloom.append(layer);
+        }
+        selectedPetal = null;
+      }
+
+      function showPhrase(index, petal = null) {
+        activePhrase = index % phrases.length;
+        const [words, language] = phrases[activePhrase];
+        phraseOutput.textContent = words;
+        languageOutput.textContent = `${language.toLocaleUpperCase("es")} · ${activePhrase + 1} DE ${phrases.length}`;
+        bloom.querySelector(".is-selected")?.classList.remove("is-selected");
+        selectedPetal = petal;
+        selectedPetal?.classList.add("is-selected");
+      }
+
+      function nextPhrase() {
+        showPhrase(activePhrase + 1);
+      }
+
+      bloom.addEventListener("click", (event) => {
+        const petal = event.target.closest(".petal");
+        if (petal) showPhrase(Number(petal.dataset.phrase), petal);
+      });
+
+      bloom.addEventListener("keydown", (event) => {
+        if ((event.key === "Enter" || event.key === " ") && event.target.matches(".petal")) {
+          event.preventDefault();
+          showPhrase(Number(event.target.dataset.phrase), event.target);
+        }
+      });
+
+      document.querySelector("#next-phrase").addEventListener("click", nextPhrase);
+      document.querySelector("#turn-rose").addEventListener("click", () => {
+        turn += 45;
+        bloom.style.transform = `rotate(${turn}deg)`;
+      });
+      slider.addEventListener("input", () => {
+        const count = Number(slider.value);
+        countOutput.value = String(count);
+        countOutput.textContent = String(count);
+        drawRose(count);
+      });
+
+      drawRose(Number(slider.value));
+    </script>
+  </body>
+</html>
