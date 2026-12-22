@@ -11,4 +11,4 @@ Una rosa interactiva formada por frases de amor en 26 idiomas. Es un sitio está
 
 ## Publicar en GitHub Pages
 
-El flujo de trabajo `.github/workflows/pages.yml` publica automáticamente el sitio al actualizar `main`. Si Pages aún no está activado para el repositorio, abre **Settings → Pages** y elige **GitHub Actions** como origen de publicación. Después, la URL estará disponible en esa misma sección.
+El flujo de trabajo `.github/workflows/pages.yml` publica automáticamente el sitio al actualizar `main`. Para la primera publicación, abre **Settings → Pages**, elige **GitHub Actions** como origen y vuelve a ejecutar el flujo fallido desde **Actions**; después, las actualizaciones de `main` se publican automáticamente. La URL estará disponible en **Settings → Pages**.
